@@ -15,7 +15,8 @@ The handover that motivated this specification is an untracked local file, so th
 - Adjacent expectations: the privacy boundary and its mandatory repository check continue unchanged; `execution-mode.md` keeps governing only where work runs (foreground versus background); the existing statements in `product.md` (live authoring is the default experience; background generation does not satisfy it), `tech.md` line 47 (headless demo is regression only), and `structure.md` line 16 (test drivers are not the runtime workflow) remain in force and are cross-referenced rather than restated.
 - Out of scope: operational remediation of the unfinished live run (diagnosing `outputs/john-doe-live-2026-11-06/live-responses.jsonl` and rerunning the live replay with the user watching). Such work is recorded as excluded and must be scheduled separately by the user. The cause of the empty visible document remains a hypothesis (the handover suggests CRLF line endings from PowerShell piping or step errors; neither is verified in this specification work).
 - Out of scope: the design and tasks phases, which are generated after requirements approval; any code changes; deletion or modification of untracked session artifacts (such as `outputs/live-gen.cjs` or `tests/wordcraft-document-session/bridge-replay-probe.cjs`).
-- Unknowns carried forward: the root cause of the empty visible document (evidence: response-log diagnosis in the separately scheduled operational work); whether bridge port and fixture details in `tech.md` remain accurate at implementation time; whether `outputs/live-gen.cjs` still exists locally at implementation time.
+- Unknowns carried forward: the root cause of the empty visible document (evidence: response-log diagnosis in the separately scheduled operational work); whether bridge port and fixture details in `tech.md` remain accurate at implementation time. Resolved on 2026-11-30: `outputs/live-gen.cjs` no longer exists locally.
+- Review amendments (2026-11-30, human requirements review): only `live-acceptance.cjs` is a sanctioned live driver, and the headless demo replay through the bridge is excluded (2.1, 2.3, 4.3); live-document read-back is mandatory and a driver receipt is supporting evidence only (3.1). Because the live driver accepts only fictional fixtures, candidate documents route through the documented skill flow (2.1).
 
 ## Requirements
 
@@ -36,8 +37,9 @@ The handover that motivated this specification is an untracked local file, so th
 
 #### Acceptance criteria
 
-1. The `tech.md` "Live WordCraft authoring" section shall state that a user request to produce a document shall be routed to the live bridge through the retained live driver, so that creation, edits, and saves happen in the visible desktop session.
+1. The `tech.md` "Live WordCraft authoring" section shall state that a user request to produce a document shall be routed to the live bridge so that creation, edits, and saves happen in the visible desktop session: a fictional demo or acceptance document through the retained live driver `tests/wordcraft-document-session/live-acceptance.cjs`, and a candidate document through the documented skill flow (`skills/targeted-cv/references/document-session.md`), in which the host operates WordCraft MCP over the bridge.
 2. The section shall state that headless generation shall not be used as a substitute for live authoring unless the user explicitly requests it, cross-referencing the existing headless-demo regression-only statement in that section instead of restating it.
+3. The section shall state that replaying the headless demo plan (`tests/fantasy-cv/build-demo.cjs` output such as `mcp-plan.json`) through the live bridge is not a sanctioned live path.
 
 ### Requirement 3: Verify live results before reporting success
 
@@ -45,7 +47,7 @@ The handover that motivated this specification is an untracked local file, so th
 
 #### Acceptance criteria
 
-1. The `tech.md` "Live WordCraft authoring" section shall require that, after any live run, the agent confirms the visible document's content through read-back (for example `get_text`) or the driver's receipt before reporting success.
+1. The `tech.md` "Live WordCraft authoring" section shall require that, after any live run, the agent confirms the visible document's content through read-back of the live document (for example `get_text`) before reporting success; a driver receipt is supporting evidence only and shall not replace the read-back.
 2. It shall require confirmation that the saved artifact exists and contains the expected content before the run is reported as saved.
 3. It shall state that response counts alone shall not be reported as success, and that an unverified run shall be reported as partial or failed execution, not as success.
 4. It shall require that, when the user's observation contradicts the agent's evidence (for example, the user sees an empty document), the agent reports the contradiction honestly, treats the user's observation as authoritative, and diagnoses the discrepancy from the actual logs; the rule shall introduce no quantitative contradiction threshold.
@@ -58,7 +60,7 @@ The handover that motivated this specification is an untracked local file, so th
 
 1. The `implementation-first.md` rule shall state that test suites and drivers are regression assets and shall not be run, read, or reverse-engineered as a means of answering a user-facing document or functionality request.
 2. The rule shall scope this prohibition so that it does not restrict the mandatory privacy check (`node tests/privacy/check-repository.cjs`) or test execution during approved implementation-phase work.
-3. The rule shall label the fantasy dataset under `tests/fantasy-cv/` as demo content and identify the retained live driver as the feature implementation.
+3. The rule shall label the fantasy dataset under `tests/fantasy-cv/` as demo content and identify `tests/wordcraft-document-session/live-acceptance.cjs` as the only sanctioned live driver; `tests/fantasy-cv/build-demo.cjs` and its plan output remain regression assets even when piped through the live bridge.
 
 ### Requirement 5: Make the corrective steering discoverable
 

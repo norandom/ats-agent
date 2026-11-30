@@ -75,5 +75,5 @@ Use a fresh context for each independent implementer or reviewer, passing the ta
 ## Steering Configuration
 - For spec and implementation work, load the core steering files below from `.kiro/steering/`. Reuse current context rather than rereading unchanged files.
 - Load additional steering only when required by project rules or relevant to the task.
-- Default files: `product.md`, `tech.md`, `structure.md`
+- Default files: `product.md`, `tech.md`, `structure.md`, `implementation-first.md`, `execution-mode.md`
 - Custom files are supported (managed via `$kiro-steering-custom`)

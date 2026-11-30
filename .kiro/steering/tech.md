@@ -1,6 +1,6 @@
 # Technology Stack
 
-Updated: 2026-10-26
+Updated: 2026-11-30
 
 ## Current Implementation
 
@@ -41,6 +41,22 @@ pnpm.exe exec node tests/wordcraft-document-session/live-acceptance.cjs --full "
 Mechanics the driver enforces: it spawns `wordcraft-cli mcp --connect 127.0.0.1:<port>` (automation roots are headless-only and are NOT passed in live mode), permits only sequential MCP calls with a 15-second timeout, never replays a failed write, verifies the pinned schema validator version and the four runtime asset hashes, and writes receipts to a fresh ignored output directory (an existing receipt aborts). Full details: [the session scenarios](../../tests/wordcraft-document-session/scenarios.md).
 
 The CLI installs at `C:\Program Files\WordCraft\wordcraft-cli.exe`; it may not be on PATH, so set `WORDCRAFT_CLI` where drivers accept it.
+
+### Routing and verification
+
+Routing:
+
+- Route every document request to the live bridge so that creation, edits and saves happen in the visible desktop session.
+- Fictional demo or acceptance documents use `tests/wordcraft-document-session/live-acceptance.cjs` as shown above. Candidate documents use the skill flow in `skills/targeted-cv/references/document-session.md`, where the host operates WordCraft MCP over the bridge.
+- Headless generation is not a substitute for live authoring unless the user explicitly asks for it. See "Headless demo" below.
+- Replaying the headless demo plan (`build-demo.cjs` output such as `mcp-plan.json`) through the live bridge is not a live path.
+
+Verification before reporting:
+
+- After any live run, read back the live document text (for example `get_text`) before reporting success. A driver receipt is supporting evidence only and does not replace the read-back.
+- Before reporting a save, confirm that the saved file exists and contains the expected content.
+- MCP response counts alone are never success. Report an unverified run as partial or failed execution.
+- If the user's observation contradicts your evidence (for example, the user sees an empty document), report the contradiction, treat the user's observation as authoritative and diagnose the discrepancy from the actual logs.
 
 ### Headless demo (regression only, not the live feature)
 
