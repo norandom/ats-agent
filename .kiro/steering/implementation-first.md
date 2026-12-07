@@ -2,7 +2,7 @@
 
 ## Rule
 
-Fulfil a request to exercise or produce functionality by running the existing documented implementation: the retained live driver, the WordCraft CLI bridge and the documented skill flows. Do not create substitute code.
+Fulfil a request to exercise or produce functionality by running the existing documented implementation: the retained live driver, the composed-plan route for documents, the WordCraft CLI bridge and the documented skill flows. Do not create substitute code.
 
 - Do not write new scripts, run inline code fragments (such as `node -e` or ad-hoc PowerShell pipelines), or reverse-engineer test drivers to answer such a request.
 - The single exception: the user explicitly requests code.
@@ -10,9 +10,10 @@ Fulfil a request to exercise or produce functionality by running the existing do
 
 ## Test assets are not answers
 
-- Apart from running the sanctioned live driver named below, test suites and drivers are regression assets. Do not run, read or reverse-engineer them to answer a user-facing document or functionality request.
+- Apart from running the sanctioned scripts named below, test suites and drivers are regression assets. Do not run, read or reverse-engineer them to answer a user-facing document or functionality request.
 - This does not restrict the mandatory privacy check (`node tests/privacy/check-repository.cjs`) or running tests during approved implementation-phase work.
-- `tests/fantasy-cv/` is demo content. `tests/wordcraft-document-session/live-acceptance.cjs` is the only sanctioned live driver. `tests/fantasy-cv/build-demo.cjs` and its plan output stay regression assets, even when piped through the live bridge.
+- Sanctioned for document requests: `tests/fantasy-cv/compile-composition.cjs` (composes an MCP plan from the explicitly selected private facts file and editorial plan) and `tests/fantasy-cv/wordcraft-mcp.cjs --connect` (plays that plan live in the visible window, then verifies read-back and saved files), next to the live driver `tests/wordcraft-document-session/live-acceptance.cjs` for fictional acceptance runs. Run them as documented in `tech.md`; do not edit, wrap or reimplement them for a request.
+- The fictional data under `tests/fantasy-cv/` (`facts.json`, `offer.json`) is demo content, never candidate input. `tests/fantasy-cv/build-demo.cjs`, `test.cjs` and the headless mode of `wordcraft-mcp.cjs` stay regression assets.
 
 ## Why
 

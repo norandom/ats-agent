@@ -18,7 +18,15 @@ node tests/fantasy-cv/wordcraft-mcp.cjs outputs/john-doe-demo/mcp-plan.json
 node tests/fantasy-cv/test.cjs outputs/john-doe-demo
 ```
 
-Choose a fresh output folder if the existing DOCX is open or manually edited. The MCP harness starts a separate headless process, confines access to that output folder, stops on errors and does not replay failed writes. Generated artifacts and logs remain under ignored outputs. It does not attach to or test the live GUI bridge.
+Choose a fresh output folder if the existing DOCX is open or manually edited. By default the MCP harness starts a separate headless process, confines access to that output folder, stops on errors and does not replay failed writes. Generated artifacts and logs remain under ignored outputs. The headless mode does not attach to or test the live GUI bridge.
+
+Live mode plays a plan in the visible desktop window started with `wordcraft.exe --control <port>`:
+
+```powershell
+node tests/fantasy-cv/wordcraft-mcp.cjs outputs/<fresh-dir>/mcp-plan.json --connect 127.0.0.1:<port>
+```
+
+It connects through `wordcraft-cli mcp --connect` (the `McpClient` in `tests/wordcraft-document-session/foundation.cjs`) without automation roots, refuses save or open paths outside the plan folder, saves `previous-document-backup.docx` beside the plan if the open document has unsaved changes, runs batch steps as individual `execute` calls, and stops on the first MCP error without replay. Afterwards it compares the `get_text` read-back with `expected-text.json`, checks every saved file, renders the actual pages and writes `verification.json`. A mismatch or missing file exits non-zero. `test.cjs` checks headless output only. Candidate routing is defined in `.kiro/steering/tech.md`.
 
 ## Acceptance and refinement cases
 

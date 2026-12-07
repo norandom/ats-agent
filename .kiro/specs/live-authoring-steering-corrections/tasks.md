@@ -11,14 +11,14 @@
 - [x] 2.1 (P) Write the implementation-first steering rule
   - Create the new rule file with the Rule, Test assets, Why and Scope sections from the design content outline
   - State the single explicit-request exception and include no list of waiving purposes
-  - Name the only sanctioned live driver, label the fantasy dataset as demo content, keep the demo plan replay a regression asset, and exempt the mandatory privacy check and implementation-phase tests
+  - Name the sanctioned scripts (amended 2026-12-07: the live driver plus the composer and the live plan player), label the fantasy dataset as demo content, keep the headless demo a regression asset, and exempt the mandatory privacy check and implementation-phase tests
   - Reference routing/verification and execution mode by file name without restating them; no em dashes, no candidate data
   - Done when the new rule file exists and satisfies every required statement and invariant in the design's IF outline
   - _Boundary: IF_
   - _Requirements: 1.1, 1.2, 1.3, 4.1, 4.2, 4.3_
 - [x] 2.2 (P) Add live routing and verification rules to the technology steering
   - Insert the Routing and verification subsection between the CLI note and the Headless demo heading, positioned by heading rather than line number
-  - Cover the two live routes, the no-headless-substitute rule with a cross-reference, the excluded demo replay, mandatory live read-back with receipts as supporting evidence only, saved-file confirmation, no response-count success, and the contradiction rule with no numeric threshold
+  - Cover the two live routes, the no-headless-substitute rule with a cross-reference, the composed plan route for candidate documents (amended 2026-12-07), mandatory live read-back with receipts as supporting evidence only, saved-file confirmation, no response-count success, and the contradiction rule with no numeric threshold
   - No em dashes, no candidate data
   - Done when the subsection exists with all seven required statements and the file's diff touches nothing else except the Updated date line
   - _Boundary: TECH-RV_

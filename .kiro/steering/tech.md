@@ -1,6 +1,6 @@
 # Technology Stack
 
-Updated: 2026-11-30
+Updated: 2026-12-07
 
 ## Current Implementation
 
@@ -19,7 +19,7 @@ The legacy Python CLI was retired on 2026-11-06 after the replacement skill work
 
 ## Live WordCraft authoring (the key feature)
 
-Documents are authored live in the visible desktop WordCraft session; the applicant watches creation, edits and saves happen. Headless generation followed by opening the finished file does not satisfy this feature. Use the retained live driver; do not hand-roll a bridge.
+Documents are authored live in the visible desktop WordCraft session; the applicant watches creation, edits and saves happen. Headless generation followed by opening the finished file does not satisfy this feature. Use the retained scripts named below; do not hand-roll a bridge.
 
 ### Live flow (existing driver: `tests/wordcraft-document-session/live-acceptance.cjs`)
 
@@ -47,20 +47,43 @@ The CLI installs at `C:\Program Files\WordCraft\wordcraft-cli.exe`; it may not b
 Routing:
 
 - Route every document request to the live bridge so that creation, edits and saves happen in the visible desktop session.
-- Fictional demo or acceptance documents use `tests/wordcraft-document-session/live-acceptance.cjs` as shown above. Candidate documents use the skill flow in `skills/targeted-cv/references/document-session.md`, where the host operates WordCraft MCP over the bridge.
-- Headless generation is not a substitute for live authoring unless the user explicitly asks for it. See "Headless demo" below.
-- Replaying the headless demo plan (`build-demo.cjs` output such as `mcp-plan.json`) through the live bridge is not a live path.
+- Candidate documents: compose with `tests/fantasy-cv/compile-composition.cjs` from the explicitly selected private facts file and the host-authored private editorial plan (it references those facts and carries their `facts_sha256`; a stale plan is rejected) into a fresh ignored output folder, then play that plan live with `tests/fantasy-cv/wordcraft-mcp.cjs --connect`. Commands below.
+- Fictional demo or acceptance runs use `tests/wordcraft-document-session/live-acceptance.cjs` as shown above.
+- The host-MCP flow in `skills/targeted-cv/references/document-session.md` applies only when the host actually has a WordCraft MCP server registered and its tools are visible. Without one, use the composed plan route; do not stop for lack of a host server.
+- Headless generation (the plan player without `--connect`) is not a substitute for live authoring unless the user explicitly asks for it. See "Headless demo" below.
+
+Candidate document route (PowerShell, repository root; `<port>` is the control port, for example 47831):
+
+```powershell
+# 1. Ensure the desktop app is running with a control endpoint. Check first:
+Get-Process wordcraft -ErrorAction SilentlyContinue
+Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort <port> -State Listen -ErrorAction SilentlyContinue
+# If WordCraft is not running, the agent starts it itself:
+& "C:\Program Files\WordCraft\wordcraft.exe" --control <port>
+# If WordCraft is running but nothing listens on <port>, ask the user before restarting it.
+
+# 2. Compose the plan into a fresh (not yet existing) ignored folder.
+node tests/fantasy-cv/compile-composition.cjs private\<facts>.json private\<editorial>.json en|de outputs\<fresh-dir>
+
+# 3. Play it live in the visible window.
+$env:WORDCRAFT_CLI = "C:\Program Files\WordCraft\wordcraft-cli.exe"
+node tests/fantasy-cv/wordcraft-mcp.cjs outputs\<fresh-dir>\mcp-plan.json --connect 127.0.0.1:<port>
+```
+
+In live mode the player spawns `wordcraft-cli mcp --connect 127.0.0.1:<port>` without automation roots and refuses save or open paths outside the plan folder. Before the plan creates a document it checks `ui_inspect`; if the open document has unsaved changes it first saves `previous-document-backup.docx` beside the plan. Calls run strictly sequentially, the first MCP error stops the run and nothing is replayed. It then reads back the live text with `get_text` (a composed plan reopens its saved file first, so this covers the saved content), compares it with `expected-text.json` beside the plan, checks that every `save_document` path exists, renders the pages and writes `verification.json` and `page-<n>.png` beside the plan. Exit 0 with `"readback":"exact"` is the success signal; a mismatch, missing saved file or MCP error exits non-zero.
+
+Privacy: private facts, editorial plans, composed plans, receipts, renders and documents stay in ignored `private/` or `outputs/`. Never commit them or copy their content into shareable files.
 
 Verification before reporting:
 
-- After any live run, read back the live document text (for example `get_text`) before reporting success. A driver receipt is supporting evidence only and does not replace the read-back.
-- Before reporting a save, confirm that the saved file exists and contains the expected content.
+- After any live run, read back the live document text (for example `get_text`) before reporting success. A driver receipt is supporting evidence only and does not replace the read-back. The plan player performs this read-back; report its result, not its call count.
+- Before reporting a save, confirm that the saved file exists and contains the expected content, for example `& "C:\Program Files\WordCraft\wordcraft-cli.exe" text outputs\<fresh-dir>\cv-<lang>.docx` (this export prefixes list items with a bullet and a tab).
 - MCP response counts alone are never success. Report an unverified run as partial or failed execution.
 - If the user's observation contradicts your evidence (for example, the user sees an empty document), report the contradiction, treat the user's observation as authoritative and diagnose the discrepancy from the actual logs.
 
 ### Headless demo (regression only, not the live feature)
 
-`tests/fantasy-cv/` is the fictional John Doe fixture with a headless pipeline: `build-demo.cjs` composes the plan, `wordcraft-mcp.cjs` drives `wordcraft-cli mcp` with `--automation-read-root/--automation-write-root` confined to the output folder (it explicitly does not attach to the live GUI bridge), and `test.cjs` verifies the reopened DOCX. Use it for deterministic document regression, never as a substitute for live authoring.
+`tests/fantasy-cv/` is the fictional John Doe fixture with a headless pipeline: `build-demo.cjs` composes the plan, `wordcraft-mcp.cjs` without `--connect` drives `wordcraft-cli mcp` with `--automation-read-root/--automation-write-root` confined to the output folder (it does not attach to the live GUI bridge in this mode), and `test.cjs` verifies the reopened DOCX. Use it for deterministic document regression, never as a substitute for live authoring. The live mode of `wordcraft-mcp.cjs` is described under "Routing and verification".
 
 Live rules: keep the app in the foreground at authoring start, respect later user focus changes, inspect current document state before targeted edits, and preserve manual edits (see product steering for the full live-authoring experience).
 
