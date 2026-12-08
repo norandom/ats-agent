@@ -11,7 +11,7 @@
     {
       "id": "skills/targeted-cv/SKILL.md",
       "source": "skills/targeted-cv/SKILL.md",
-      "source_sha256": "ee6df6749cf5577c68739e0447d92aacc8f72522d6c854ffe9ae3c8cc95e3247",
+      "source_sha256": "2f65124d7c0bdcfd1a050446b95ed199f30a9378073cc3a0b3b62175695b2813",
       "origin": "project-authored",
       "origin_ref": "git:6df4a367beff85471b3db1ff55b4dcb23f70d207:skills/targeted-cv/SKILL.md",
       "license": "MIT",
@@ -26,7 +26,7 @@
     {
       "id": "skills/targeted-cv/references/application-documents.md",
       "source": "skills/targeted-cv/references/application-documents.md",
-      "source_sha256": "8e86fd1133b70d92a6457e4d40963a7ebb3d0af6ef45a5584463ad13929d8bf1",
+      "source_sha256": "a5b72d854b0262f1de7f494f0107fc6a9734a0341151166d65ee9a19489db8e4",
       "origin": "project-authored",
       "origin_ref": "git:5f0c550019fe907d6506990d5129f080a4842e72:skills/targeted-cv/references/application-documents.md",
       "license": "MIT",
@@ -41,7 +41,7 @@
     {
       "id": "skills/targeted-cv/references/application-refinement.md",
       "source": "skills/targeted-cv/references/application-refinement.md",
-      "source_sha256": "9031987c4685b475df1e516e85f43e3ece93e5b8bbf98d3c2059f982fe29e148",
+      "source_sha256": "60f9fe31077f2fb21db3892e049681ddaa1146c0855231fd6479a68e02427990",
       "origin": "project-authored",
       "origin_ref": "git:029f0f6eb4e3cc63014f2bbce60b7cc6cd9694fa:skills/targeted-cv/references/application-refinement.md",
       "license": "MIT",
@@ -101,7 +101,7 @@
     {
       "id": "skills/targeted-cv/references/document-session.md",
       "source": "skills/targeted-cv/references/document-session.md",
-      "source_sha256": "089904894289c2993caafd99b2bdde56bd754bdf84edd030bc42c854a2545f57",
+      "source_sha256": "3aed97da9ced86a0ac40d3ceeb7307128af6d3c340bb89c5543f2efb22a3ea41",
       "origin": "project-authored",
       "origin_ref": "git:2b949551b9327f9d0d85054e0fce10e6f2a51e55:skills/targeted-cv/references/document-session.md",
       "license": "MIT",
@@ -131,7 +131,7 @@
     {
       "id": "skills/targeted-cv/references/germany-cover-letter.md",
       "source": "skills/targeted-cv/references/germany-cover-letter.md",
-      "source_sha256": "f471fbc92cff33e681bf7234ddb96396fa9060d0a5788fc99614f7660e9e4361",
+      "source_sha256": "e75b995c4592aa97202459be3f7c96d25a079847b42a51c3a80d4ca101b7235d",
       "origin": "project-authored",
       "origin_ref": "git:1e05c9b0f1246ff88c6b84f02688ca6a7cd8e5e7:skills/targeted-cv/references/germany-cover-letter.md",
       "license": "MIT",
@@ -266,7 +266,7 @@
     {
       "id": "skills/targeted-cv/references/wordcraft-capabilities.md",
       "source": "skills/targeted-cv/references/wordcraft-capabilities.md",
-      "source_sha256": "7349ca72362970209b56db5edf9c168bc5d2187541c035381fb2c0b4045b10fd",
+      "source_sha256": "7fbf2115361c40298acee43b738173835f1739dd7bdf921d4a5d13ee80801556",
       "origin": "project-authored",
       "origin_ref": "git:e47b4ea4e7a526b6d843dbc4055fce0bd110ac22:skills/targeted-cv/references/wordcraft-capabilities.md",
       "license": "MIT",
@@ -474,6 +474,66 @@
       "review": "Project-authored current or retained historical JSON schema. JSON Schema vocabulary URI is a reference, not a bundled external schema package."
     },
     {
+      "id": "skills/targeted-cv/scripts/compile-composition.cjs",
+      "source": "skills/targeted-cv/scripts/compile-composition.cjs",
+      "source_sha256": "792b7294341ef3ab323943a678745ac9e0c610313ccc8cf157ef59ec8364e740",
+      "origin": "project-authored",
+      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/compile-composition.cjs",
+      "license": "MIT",
+      "authorization_ref": "owner-selected-MIT-project-content",
+      "required_notices": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "review_status": "reviewed",
+      "review": "Project-authored deterministic Node.js script using only Node built-ins; moved from the repository test tooling. Writes an MCP plan only and runs no external program; no third-party code or packages bundled."
+    },
+    {
+      "id": "skills/targeted-cv/scripts/wordcraft-bridge.cjs",
+      "source": "skills/targeted-cv/scripts/wordcraft-bridge.cjs",
+      "source_sha256": "77bbd7093713ba1194b81a457b7e4f8c94b969df8d75f13fd072ab11f0ba4037",
+      "origin": "project-authored",
+      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/wordcraft-bridge.cjs",
+      "license": "MIT",
+      "authorization_ref": "owner-selected-MIT-project-content",
+      "required_notices": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "review_status": "reviewed",
+      "review": "Project-authored deterministic Node.js script using only Node built-ins; moved from the repository test tooling. Invokes the separately installed official wordcraft-cli; no third-party code or packages bundled."
+    },
+    {
+      "id": "skills/targeted-cv/scripts/wordcraft-letter.cjs",
+      "source": "skills/targeted-cv/scripts/wordcraft-letter.cjs",
+      "source_sha256": "51b1ddafec95c15d57b95819935f0a9a0b227b639a9befad76300c4525a163ad",
+      "origin": "project-authored",
+      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/wordcraft-letter.cjs",
+      "license": "MIT",
+      "authorization_ref": "owner-selected-MIT-project-content",
+      "required_notices": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "review_status": "reviewed",
+      "review": "Project-authored deterministic Node.js script using only Node built-ins; letter layout and checklist moved from the repository test tooling. Issues WordCraft commands only through the caller-supplied MCP client; no third-party code or packages bundled."
+    },
+    {
+      "id": "skills/targeted-cv/scripts/wordcraft-mcp.cjs",
+      "source": "skills/targeted-cv/scripts/wordcraft-mcp.cjs",
+      "source_sha256": "736c537f39e1e7ea19a26a792723b509a3f6fef6b9254eaf97a03e01b2358e2b",
+      "origin": "project-authored",
+      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/wordcraft-mcp.cjs",
+      "license": "MIT",
+      "authorization_ref": "owner-selected-MIT-project-content",
+      "required_notices": [
+        "LICENSE",
+        "THIRD_PARTY_NOTICES.md"
+      ],
+      "review_status": "reviewed",
+      "review": "Project-authored deterministic Node.js script using only Node built-ins; moved from the repository test tooling. Invokes the separately installed official wordcraft-cli; no third-party code or packages bundled."
+    },
+    {
       "id": "skills/targeted-cv/templates/cv-facts.blank.json",
       "source": "skills/targeted-cv/templates/cv-facts.blank.json",
       "source_sha256": "20586b6d032cf09ff8a93eefed46949013a6b8e1a37c79ed6f0986a8478da938",
@@ -491,7 +551,7 @@
     {
       "id": "release/adopter-guide.md",
       "source": "release/adopter-guide.md",
-      "source_sha256": "199eebcdf9561d4c0b9276ec820e469ee7bcc0fba60d6db2eb203077b61eefc5",
+      "source_sha256": "357d9ed0af03bb28f07339d07791c826b7f6d2c5a780e3e236a9cef92ff188ab",
       "origin": "project-authored",
       "origin_ref": "git:0c47900949297229a60c1f3aea852aa97a10e03a:release/adopter-guide.md",
       "license": "MIT",

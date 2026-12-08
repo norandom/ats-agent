@@ -69,7 +69,7 @@ function main(){
  const runtimeAssets=Object.fromEntries(runtime.map(name=>[name,hash(fs.readFileSync(path.join(root,'skills/targeted-cv',name)))]));
  const evidence=validateEvidence(fs.readFileSync(reportPath),fs.readFileSync(sessionPath),runtimeAssets);
  const testAssets=['foundation.cjs','fixtures.json','live-acceptance.cjs','live-scenarios.cjs','final-acceptance.cjs','acceptance-manifest.json',...Object.keys(manifest.suites)];
- const allowlist=[...runtime.map(n=>'skills/targeted-cv/'+n),...testAssets.map(n=>'tests/wordcraft-document-session/'+n)];
+ const allowlist=[...runtime.map(n=>'skills/targeted-cv/'+n),'skills/targeted-cv/scripts/wordcraft-bridge.cjs',...testAssets.map(n=>'tests/wordcraft-document-session/'+n)];
  const copied=[];
  for(const name of allowlist){const source=path.join(root,name),dest=path.join(installed,name);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(source,dest);copied.push({name,sha256:hash(fs.readFileSync(dest))});}
  const actual=fs.readdirSync(installed,{recursive:true,withFileTypes:true}).filter(d=>d.isFile()).map(d=>path.relative(installed,path.join(d.parentPath,d.name)).replaceAll('\\','/')).sort();assert.deepEqual(actual,[...allowlist].sort());

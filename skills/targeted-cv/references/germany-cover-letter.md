@@ -1,6 +1,6 @@
 # Germany cover letters
 
-Use profile `de-letter-b-1` for a requested Germany-targeted letter in either English or German. Market and language are independent. Follow [application composition](application-documents.md) and the [session protocol](document-session.md); this reference is a host recipe, not a document generator.
+Use profile `de-letter-b-1` for a requested Germany-targeted letter in either English or German. Market and language are independent. Follow [application composition](application-documents.md) and the [session protocol](document-session.md); this reference is a host recipe, not a document generator. The bundled scripts implement its layout and measured checklist from a [cover letter plan](application-documents.md#cover-letter-plan).
 
 ## Confirm content before authoring
 

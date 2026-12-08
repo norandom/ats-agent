@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-06T17:26:03.026Z",
+  "state": {
+    "schemaVersion": 1,
+    "sessionId": "ses_e4e23b361ffegjjFoJUe6uBMd4",
+    "mode": "adversarial-research",
+    "phase": "planning",
+    "startedAt": "2026-11-06T17:16:07.442Z",
+    "updatedAt": "2026-11-06T17:26:03.026Z",
+    "goal": "Produce a Kiro spec of corrective actions addressing the concerns identified in .kiro/handover.md (agent wrote code instead of running the existing live WordCraft implementation; steering gaps; unverified live run).",
+    "constraints": [
+      "Non-coding run: no implementation, no steering edits, no live runs; the spec document is the only deliverable",
+      "Strategy: grounded-critique-revise-vote with panels ultracode-fusion-panel-a and ultracode-fusion-panel-b, decider ultracode-fusion-arbiter",
+      "Coordinator stays on the selected opencode model (zai/glm-5.3); no proxy/synthetic model/route",
+      "Kiro 3-phase workflow: spec stops at requirements level for human review unless user asks otherwise",
+      "Privacy boundary: no real candidate data in any written asset; fictional fixtures only",
+      "Spec markdown written in the spec.json language of the project convention"
+    ],
+    "assumptions": [
+      "Handover gap list may be partially stale: .kiro/steering/execution-mode.md already exists (foreground/default rule, different concern) and tech.md already has a Live WordCraft authoring section",
+      "The corrective spec should complete remaining gaps, not blindly re-add what exists"
+    ],
+    "criteria": [
+      {
+        "id": "AC-1",
+        "text": "Spec exists under .kiro/specs/<kebab-name>/ following project conventions (requirements.md + spec.json, project spec language)",
+        "source": "user",
+        "status": "pending"
+      },
+      {
+        "id": "AC-2",
+        "text": "Every concern in handover 'Regressions and steering gaps to fix first' (5 items) maps to an explicit corrective requirement or a justified disposition",
+        "source": "spec",
+        "status": "pending"
+      },
+      {
+        "id": "AC-3",
+        "text": "Corrective actions reflect the CURRENT steering/repo state (no duplicate or contradictory guidance with execution-mode.md and tech.md)",
+        "source": "inferred",
+        "status": "pending"
+      },
+      {
+        "id": "AC-4",
+        "text": "Spec respects the privacy boundary (no real candidate data) and the non-coding boundary (no implementation or state change performed)",
+        "source": "user",
+        "status": "pending"
+      },
+      {
+        "id": "AC-5",
+        "text": "Unverified items (e.g. the empty-document live run) are marked as assumptions/open questions with the smallest next evidence needed",
+        "source": "inferred",
+        "status": "pending"
+      },
+      {
+        "id": "AC-6",
+        "text": "Final report discloses strategy, panels, decider, rounds, degraded states, confidence, and decision source",
+        "source": "user",
+        "status": "pending"
+      }
+    ],
+    "findings": [],
+    "verification": [
+      {
+        "id": "verify-spec-artifacts",
+        "kind": "artifact",
+        "result": "pass",
+        "summary": "Read-back verification of .kiro/specs/live-authoring-steering-corrections/requirements.md and spec.json: kebab-case dir, English, project requirements.md conventions (# Requirements Document / Introduction / Boundary context / Requirement N with Objective and numbered shall criteria), spec.json has all three approval entries with requirements generated+unapproved, ready_for_implementation false. All 5 handover gaps have explicit dispositions (G1->R1+R5, G2->R2, G3->R3, G4->R4, G5->excluded with justification and labeled hypothesis). Grounded in current steering state: execution-mode.md left unchanged (R1.4), tech.md line 47 cross-referenced not restated (R2.2), product.md duplication dropped, privacy check exempted (R4.2). No candidate data; no implementation or repo state change beyond the two new spec files.",
+        "criteriaIds": [
+          "AC-1",
+          "AC-2",
+          "AC-3",
+          "AC-4",
+          "AC-5"
+        ],
+        "command": "read .kiro/specs/live-authoring-steering-corrections/requirements.md; read .kiro/specs/live-authoring-steering-corrections/spec.json",
+        "artifact": ".kiro/specs/live-authoring-steering-corrections/requirements.md"
+      },
+      {
+        "id": "verify-disclosure",
+        "kind": "manual",
+        "result": "pass",
+        "summary": "AC-6 disclosure delivered in the coordinator's final response: strategy, panel agents with model IDs, decider source, round summaries, ground-truth corrections, same-family pairings, degraded states, warnings, confidence, and decision source.",
+        "criteriaIds": [
+          "AC-6"
+        ]
+      }
+    ],
+    "degradations": [],
+    "completion": {
+      "status": "verified",
+      "summary": "Verified completion under strict verification policy.",
+      "criteria": [
+        {
+          "id": "AC-1",
+          "text": "Spec exists under .kiro/specs/<kebab-name>/ following project conventions (requirements.md + spec.json, project spec language)",
+          "source": "user",
+          "status": "verified"
+        },
+        {
+          "id": "AC-2",
+          "text": "Every concern in handover 'Regressions and steering gaps to fix first' (5 items) maps to an explicit corrective requirement or a justified disposition",
+          "source": "spec",
+          "status": "verified"
+        },
+        {
+          "id": "AC-3",
+          "text": "Corrective actions reflect the CURRENT steering/repo state (no duplicate or contradictory guidance with execution-mode.md and tech.md)",
+          "source": "inferred",
+          "status": "verified"
+        },
+        {
+          "id": "AC-4",
+          "text": "Spec respects the privacy boundary (no real candidate data) and the non-coding boundary (no implementation or state change performed)",
+          "source": "user",
+          "status": "verified"
+        },
+        {
+          "id": "AC-5",
+          "text": "Unverified items (e.g. the empty-document live run) are marked as assumptions/open questions with the smallest next evidence needed",
+          "source": "inferred",
+          "status": "verified"
+        },
+        {
+          "id": "AC-6",
+          "text": "Final report discloses strategy, panels, decider, rounds, degraded states, confidence, and decision source",
+          "source": "user",
+          "status": "verified"
+        }
+      ],
+      "unresolvedRisks": [],
+      "verificationIds": [
+        "verify-spec-artifacts",
+        "verify-disclosure"
+      ],
+      "findingIds": [],
+      "assumptions": [
+        "Handover gap list may be partially stale: .kiro/steering/execution-mode.md already exists (foreground/default rule, different concern) and tech.md already has a Live WordCraft authoring section",
+        "The corrective spec should complete remaining gaps, not blindly re-add what exists"
+      ]
+    }
+  }
+}

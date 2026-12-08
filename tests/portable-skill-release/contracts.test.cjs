@@ -25,7 +25,7 @@ test('record variants validate nonempty exact identities and reject unknown nest
 });
 test('version conflicts and incompatible host prerequisites fail without mutating inputs',()=>{
  const v=candidate(),before=JSON.stringify(v);assert.equal(readDeclaration(root,{packageVersion:'2.0.0-alpha.1'}).status,'failed');
- v.targets[0].javascript_runtime='external-node';assert.equal(validateRecord(v).status,'failed');assert.equal(JSON.stringify(candidate()),before);
+ assert.ok(v.targets.every(t=>t.javascript_runtime==='external-node'));v.prerequisites=v.prerequisites.filter(p=>p.id!=='host-node');assert.equal(validateRecord(v).status,'failed');assert.equal(JSON.stringify(candidate()),before);
  assert.throws(()=>hostMetadata('other','2.0.0-alpha.2'));assert.throws(()=>hostMetadata('targeted-cv','2.0.0'));
 });
 

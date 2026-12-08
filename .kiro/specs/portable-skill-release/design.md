@@ -1,5 +1,7 @@
 # Design Document
 
+> **Amendment note (2026-12-07, user decision).** The approved text below is kept as a record. The skill now ships executable Node.js scripts: the bundled scripts in `skills/targeted-cv/scripts/` (`compile-composition.cjs`, `wordcraft-mcp.cjs --connect`, `wordcraft-letter.cjs`, `wordcraft-bridge.cjs`), which author CVs and cover letters, inspect documents and apply targeted edits in the visible desktop window over the official CLI connection, without a WordCraft MCP server registered in the agent host. See `skills/targeted-cv/references/application-documents.md` ("Author with the bundled scripts") and `.kiro/steering/tech.md` ("Routing and verification"). Out of date below: the statement that the installed skill has no runtime dependency on a copied test harness now needs the qualifier that the scripts are part of the skill itself and Node.js 22 is a host prerequisite (`release/candidate.json`); the Technology Stack "Runtime" row (Markdown and JSON contracts only) and the "Documents" row (host-driven live authoring only). Requirement 3.5 (no background Node service) still holds: the scripts run to completion per invocation.
+
 ## Overview
 
 M5 turns the validated checkout capability into an independently installable release candidate. Adopters receive a complete skill folder and instructions for their own private inputs. Maintainers receive artifact-bound installation evidence before the legacy application is retired.

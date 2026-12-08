@@ -43,7 +43,7 @@
       "platform": "windows",
       "host": "selected-host-required",
       "connection": "desktop-wordcraft-mcp",
-      "javascript_runtime": "host",
+      "javascript_runtime": "external-node",
       "layout_verified": "not_assessed",
       "host_load_verified": "not_assessed",
       "workflow_verified": "not_assessed",
@@ -55,7 +55,7 @@
       "platform": "unspecified",
       "host": "selected-host-required",
       "connection": "desktop-wordcraft-mcp",
-      "javascript_runtime": "host",
+      "javascript_runtime": "external-node",
       "layout_verified": "not_assessed",
       "host_load_verified": "not_assessed",
       "workflow_verified": "not_assessed",
@@ -67,7 +67,7 @@
       "platform": "unspecified",
       "host": "selected-host-required",
       "connection": "desktop-wordcraft-mcp",
-      "javascript_runtime": "host",
+      "javascript_runtime": "external-node",
       "layout_verified": "not_assessed",
       "host_load_verified": "not_assessed",
       "workflow_verified": "not_assessed",
@@ -111,6 +111,18 @@
         "trusted-filesystem-adapters"
       ],
       "command": []
+    },
+    {
+      "id": "host-node",
+      "role": "applicant",
+      "required": true,
+      "version": "22",
+      "capabilities": [
+        "bundled-authoring-scripts"
+      ],
+      "command": [
+        "node"
+      ]
     },
     {
       "id": "schema-validator",

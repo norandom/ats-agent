@@ -195,7 +195,9 @@
     "tests/fantasy-cv/facts.json",
     "tests/live-application-refinement/full-acceptance.test.cjs",
     "tests/targeted-application-strategy/semantic-cases/host-review-v1.2.json",
-    "tests/targeted-application-strategy/semantic-cases/observed-v1.2.json"
+    "tests/targeted-application-strategy/semantic-cases/observed-v1.2.json",
+    "skills/targeted-cv/scripts/wordcraft-bridge.cjs",
+    "skills/targeted-cv/scripts/wordcraft-letter.cjs"
   ],
   "liveEvidence": "required; not supplied by offline fixtures or catalog observations",
   "suites": [

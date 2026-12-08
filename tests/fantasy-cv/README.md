@@ -6,7 +6,7 @@ Inputs are `facts.json` and `offer.json`. The small test compositor reads both a
 
 The expanded facts file now covers every current schema field and has examples in every collection. See capabilities.md for the complete capability scenario catalog, including explicit pending tests. Eight baseline checks pass; footer field and two-page rendering checks are additional. Award dates remain in data but are omitted from rendered education/certifications by default.
 
-`compile-composition.cjs FACTS EDITORIAL en|de OUTPUT` is a candidate-independent local renderer for a host-authored, sourced bilingual editorial plan. It reads bindings from the selected facts file and rejects stale plans using facts_sha256. It never calls a model API. Narrative rewrites still require host semantic review; reference checks alone cannot establish truth. Run `node tests/fantasy-cv/compile-composition.test.cjs` for synthetic input-isolation, stale-plan, localization and rejection tests.
+`skills/targeted-cv/scripts/compile-composition.cjs FACTS EDITORIAL en|de OUTPUT` is the skill's candidate-independent local renderer for a host-authored, sourced bilingual editorial plan. It reads bindings from the selected facts file and rejects stale plans using facts_sha256. It never calls a model API. Narrative rewrites still require host semantic review; reference checks alone cannot establish truth. Run `node tests/fantasy-cv/compile-composition.test.cjs` (it requires the composer from the skill) for synthetic input-isolation, stale-plan, localization and rejection tests.
 
 Run from the repository root with Node, uv/uvx and WordCraft 0.10.0 available:
 
@@ -14,7 +14,7 @@ Run from the repository root with Node, uv/uvx and WordCraft 0.10.0 available:
 uvx --from check-jsonschema==0.38.2 check-jsonschema --schemafile skills/targeted-cv/schemas/cv-facts-v1.schema.json tests/fantasy-cv/facts.json
 node tests/fantasy-cv/build-demo.cjs tests/fantasy-cv/facts.json tests/fantasy-cv/offer.json outputs/john-doe-demo
 # Set WORDCRAFT_CLI to the executable location if it is not on PATH.
-node tests/fantasy-cv/wordcraft-mcp.cjs outputs/john-doe-demo/mcp-plan.json
+node skills/targeted-cv/scripts/wordcraft-mcp.cjs outputs/john-doe-demo/mcp-plan.json
 node tests/fantasy-cv/test.cjs outputs/john-doe-demo
 ```
 
@@ -23,10 +23,10 @@ Choose a fresh output folder if the existing DOCX is open or manually edited. By
 Live mode plays a plan in the visible desktop window started with `wordcraft.exe --control <port>`:
 
 ```powershell
-node tests/fantasy-cv/wordcraft-mcp.cjs outputs/<fresh-dir>/mcp-plan.json --connect 127.0.0.1:<port>
+node skills/targeted-cv/scripts/wordcraft-mcp.cjs outputs/<fresh-dir>/mcp-plan.json --connect 127.0.0.1:<port>
 ```
 
-It connects through `wordcraft-cli mcp --connect` (the `McpClient` in `tests/wordcraft-document-session/foundation.cjs`) without automation roots, refuses save or open paths outside the plan folder, saves `previous-document-backup.docx` beside the plan if the open document has unsaved changes, runs batch steps as individual `execute` calls, and stops on the first MCP error without replay. Afterwards it compares the `get_text` read-back with `expected-text.json`, checks every saved file, renders the actual pages and writes `verification.json`. A mismatch or missing file exits non-zero. `test.cjs` checks headless output only. Candidate routing is defined in `.kiro/steering/tech.md`.
+It connects through `wordcraft-cli mcp --connect` (the `McpClient` in `skills/targeted-cv/scripts/wordcraft-bridge.cjs`) without automation roots, refuses save or open paths outside the plan folder, saves `previous-document-backup.docx` beside the plan if the open document has unsaved changes, runs batch steps as individual `execute` calls, and stops on the first MCP error without replay. Afterwards it compares the `get_text` read-back with `expected-text.json`, checks every saved file, renders the actual pages and writes `verification.json`. A mismatch or missing file exits non-zero. Letter, inspection and edit plans and their additional checks are described under "Author with the bundled scripts" in the skill's `references/application-documents.md`; `plan-player.test.cjs` covers the letter composition and the refusals that need no window. `test.cjs` checks headless output only. Both scripts ship in the skill; candidate routing is defined in the skill's `references/application-documents.md` and in `.kiro/steering/tech.md`.
 
 ## Acceptance and refinement cases
 

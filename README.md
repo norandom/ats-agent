@@ -19,10 +19,11 @@ This is an agent skill. Your AI host reads the instructions, works with your pri
 Before your first application, you need:
 
 - An AI host with local skills, session reasoning, trusted JavaScript execution, explicit file selection and hashing, safe private-file persistence, and MCP tools.
-- WordCraft desktop and `wordcraft-cli`, connected to that host through MCP.
-- uv/uvx for the pinned validator `uvx --from check-jsonschema==0.38.2 check-jsonschema`. External Node.js and pnpm are needed only when your selected host requires them; Dagger, archive tools and checkout tests are release-maintenance tooling.
+- WordCraft desktop and `wordcraft-cli`. The bundled scripts connect to the open document themselves for CVs, cover letters, reading documents and edits; registering `wordcraft-cli` as an MCP server in your host is optional.
+- Node.js 22 or later to run the skill's bundled authoring scripts. pnpm is needed only when your selected host requires it.
+- uv/uvx for the pinned validator `uvx --from check-jsonschema==0.38.2 check-jsonschema`. Dagger, archive tools and checkout tests are release-maintenance tooling.
 
-Install the `targeted-cv` folder from the [latest alpha release](https://github.com/norandom/ats-agent/releases) in your host's skill directory, or load [SKILL.md](skills/targeted-cv/SKILL.md) from this checkout. Keep the folder's references, schemas and templates together.
+Install the `targeted-cv` folder from the [latest alpha release](https://github.com/norandom/ats-agent/releases) in your host's skill directory, or load [SKILL.md](skills/targeted-cv/SKILL.md) from this checkout. Keep the folder's references, schemas, scripts and templates together.
 
 Then [connect WordCraft once](docs/wordcraft-setup.md). The connection is:
 
@@ -30,7 +31,7 @@ Then [connect WordCraft once](docs/wordcraft-setup.md). The connection is:
 You and your AI host -> targeted-cv instructions -> WordCraft MCP -> open document
 ```
 
-The host discovers WordCraft's available tools and uses them to write, read back, render and save your CV or letter. The skill does not start a background Node service. Dagger builds and checks the release; it is not part of your document session.
+The host uses WordCraft's tools to write, read back, render and save your CV or letter. It does this through the skill's two bundled scripts, which compose a plan and play it in the open window: `node scripts/compile-composition.cjs`, then `node scripts/wordcraft-mcp.cjs --connect`. Later changes are short inspection and edit plans played by the same script. The skill does not start a background Node service. Dagger builds and checks the release; it is not part of your document session.
 
 For your first run, ask: **“Use targeted-cv. Check my WordCraft connection, then help me prepare my private facts file.”** A successful connection check reads the selected document before authoring begins. The published `2.0.0-alpha.1` covers the earlier profile, strategy, document-session and live document scope. This checkout includes validated conversational refinement; the local `2.0.0-alpha.2` candidate still needs installed-workflow acceptance. Host and platform combinations without that evidence remain unvalidated. See the [roadmap](.kiro/steering/roadmap.md) for scope.
 

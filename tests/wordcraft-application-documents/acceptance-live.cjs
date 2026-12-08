@@ -8,6 +8,7 @@ const vm=require('node:vm'),sessionHost=vm.createContext({});
 for(const block of fs.readFileSync(path.resolve(__dirname,'../../skills/targeted-cv/references/wordcraft-operations.md'),'utf8').matchAll(/```javascript\r?\n([\s\S]*?)```/g))vm.runInContext(block[1],sessionHost);
 const {inspectDocumentOperation}=sessionHost;
 const mm=n=>n*72/25.4;
+const {layoutLetter,measureParagraphs}=require('../../skills/targeted-cv/scripts/wordcraft-letter.cjs');
 async function run(cli,endpoint,destination,original){
  const output=privateDestination(destination);fs.mkdirSync(output);
  const upstream=await prepareAcceptance(output),f=upstream.fixture,receipt=path.join(output,'receipt.json');
@@ -31,7 +32,6 @@ async function run(cli,endpoint,destination,original){
  async function intent(label,action){const before=await snap(),ui=await read('ui_inspect');const guard=inspectDocumentOperation({binding,observation:{connectionId:r.connectionId,freshInspection:true,confirmedBindingReceipt:true,uninterrupted:true,stateContinuity:true},operation:'read'});assert.equal(guard.decision,'proceed');const i={label,binding:structuredClone(binding),before,ui,at:new Date().toISOString(),status:'pending'};r.intents.push(i);persist();await action();i.after=await snap();i.status='observed';persist();}
  async function range(i,text){await exec('select.range',{anchor:{story:'body',path:[i],off:0},focus:{story:'body',path:[i],off:Buffer.byteLength(text,'utf8')}});const selected=await read('inspect_document');assert.equal(selected.selection.text,text);assert.deepEqual(selected.selection.anchor.path,[i]);assert.equal(selected.selection.anchor.story,'body');}
  async function at(i,off=0){await exec('select.range',{anchor:{story:'body',path:[i],off},focus:{story:'body',path:[i],off}});}
- async function measure(i,off=0){await at(i,off);return (await exec('document.layout')).caret;}
  async function save(file){await intent('Save selected artifact',async()=>{const saved=await read('save_document',{path:file});assert.equal(saved.path,file);binding.path=file;});}
  async function reopen(file){assert.equal((await read('ui_inspect')).dirty,false);const opened=await read('open_document',{path:file});assert.equal(opened.path,file);binding.path=file;await snap();}
  async function cvFormat(p,start=0){
@@ -53,7 +53,7 @@ async function run(cli,endpoint,destination,original){
   if(doc.kind==='cv'){await intent('Inspect actual footer field objects',async()=>{await exec('insert.editFooter',{page:0});await exec('select.all');s.footerFields=await exec('fields.selected');s.footerSelection=await read('inspect_document');await exec('insert.closeHeader');});await save(file);await reopen(file);}
   // All final evidence below is read-only. Selection movement does not change saved document content.
   s.before=await snap();s.bytesBefore=sha256(fs.readFileSync(file));s.metadata=s.before.structure.properties;s.structure=s.before.structure;s.text=s.before.text;s.document=await exec('document.inspect',{text:true});s.layout=await exec('document.layout');
-  for(let i=0;i<p.length;i++)s.paragraphs.push({kind:p[i].kind,text:p[i].text,start:await measure(i),end:await measure(i,Buffer.byteLength(p[i].text,'utf8')),observed:await exec('document.paragraph',{path:[i]})});
+  s.paragraphs.push(...await measureParagraphs(exec,p));
   s.lineHeight=doc.kind==='cover_letter'?s.paragraphs.find(x=>x.kind==='salutation').start.h:null;
   // Reset selection so before/after snapshots have matching selection as well as content/structure.
   await exec('select.range',{anchor:s.before.structure.selection.anchor,focus:s.before.structure.selection.focus});
@@ -78,11 +78,7 @@ async function run(cli,endpoint,destination,original){
     const manualAfter=await exec('document.paragraph',{path:[8]}),manualContactAfter=await exec('document.paragraph',{path:[2]});assert.deepEqual(manualAfter,manualBefore);assert.deepEqual(manualContactAfter,manualContactBefore);r.manualPreservation??=[];r.manualPreservation.push({document:doc.id,actor:'test actor simulating a manual content and formatting edit through actual MCP',before:manualBefore,after:manualAfter,contactBefore:manualContactBefore,contactAfter:manualContactAfter,preserved:true,mapping:'Final contact paragraph maps the complete selected candidate email and city; scope text unchanged, italic retained.'});
     const final=await stage(doc,doc.id,p);assert.ok(final.structure.pages>1);r.pagination??=[];r.pagination.push({document:doc.id,before:initial.id,after:final.id,beforePages:initial.structure.pages,afterPages:final.structure.pages});
    }else{
-    await intent('Author and measure '+doc.id,async()=>{await read('type_text',{text:p.map(x=>x.text).join('\n'),paragraphs:true});await exec('select.all');for(const [cmd,params] of [['para.style',{style:'Normal'}],['layout.size',{name:'A4'}],['layout.margins',{top:mm(10),bottom:mm(20),left:mm(25),right:mm(20)}],['format.font',{name:'Arial'}],['format.size',{size:11}],['format.color',{color:'202020'}],['para.spacing',{before:0,after:0}],['para.lineSpacing',{value:1}],['para.alignLeft',{}],['para.keepNext',{value:false}],['para.keepLines',{value:true}]])await exec(cmd,params);
-     await range(0,p[0].text);await exec('format.color',{color:'1F4E79'});const ri=p.findIndex(x=>x.kind==='return');await range(ri,p[ri].text);await exec('format.size',{size:8});
-     for(const [i,target] of [[ri,45],[p.findIndex(x=>x.kind==='recipient'),62.7],[p.findIndex(x=>x.kind==='date'),95],[p.findIndex(x=>x.kind==='subject'),105]]){const caret=await measure(i);assert.ok(caret.y<=mm(target)+0.1);await exec('para.spacing',{before:mm(target)-caret.y,after:0});}
-     const si=p.findIndex(x=>x.kind==='subject');await range(si,p[si].text);await exec('format.bold',{value:true});await exec('para.keepNext',{value:true});const line=(await measure(p.findIndex(x=>x.kind==='salutation'))).h;
-     for(let i=0;i<p.length;i++)if(['salutation','body','closing','signer','enclosures'].includes(p[i].kind)){await at(i);await exec('para.spacing',{before:line*(p[i].kind==='salutation'?2:p[i].kind==='signer'?3:1),after:0});}
+    await intent('Author and measure '+doc.id,async()=>{await read('type_text',{text:p.map(x=>x.text).join('\n'),paragraphs:true});await layoutLetter(exec,p,i=>range(i,p[i].text));
     });console.log(JSON.stringify({phase:'visible-letter-authored',id:doc.id}));await stage(doc,doc.id,p);
    }
   }

@@ -2,7 +2,7 @@
 
 ## Enter the live document session
 
-Use this entry after the [skill](../SKILL.md) has selected private facts and the [strategy workflow](application-strategy.md) has bound the current application. This is a host procedure using the existing owners, not another coordinator or executable authoring service.
+Use this entry after the [skill](../SKILL.md) has selected private facts and the [strategy workflow](application-strategy.md) has bound the current application. This is a host procedure using the existing owners, not another coordinator or executable authoring service. To create a new CV or Germany cover letter, read a document or make targeted edits, the default for steps 3 to 6 is [authoring with the bundled scripts](#author-with-the-bundled-scripts), which needs no WordCraft MCP server registered in the host. A host with its own registered server may use the session below instead.
 
 1. Read `current()` from the selected strategy workflow and validate its exact handoff with `inspectStrategy`. Confirm the facts hash, target, application settings and requested private destinations independently of the incoming manifest. Refresh upstream selection and `assemble()` when facts, settings or wording changed. Retain affected drafts privately until their support is current. A `needs_revision` state withholds affected wording; it need not block an independently supported language.
 2. Apply the composition and language rules below. Keep one manifest entry per requested kind/language, including pending members. Resolve confirmed letter metadata only for requested letters. Missing required letter inputs return a specific question to the host; optional named addressee or signature images do not become requirements. Run `inspectDocumentManifest` against current trusted inputs and review assembled meaning before authoring.
@@ -11,6 +11,78 @@ Use this entry after the [skill](../SKILL.md) has selected private facts and the
 5. Inspect intervening manual changes before any targeted edit. Preserve unrelated text and inspected formatting, rebase against the current document, and withhold overlapping or ambiguous changes. Reconcile the manifest's ranges, anchors and source associations with the observed result. Preserved manual prose still needs semantic support review; neither an old anchor nor a successful edit grants it. Route factual corrections to profile only with the user's confirmation, then refresh strategy. This document flow never writes canonical facts.
 6. Follow [document verification](document-verification.md) for exact read-back, reading order, all-page rendering, pagination or letter checks, and save/reopen continuity. Hash the actual saved bytes and bind every result to the inspected revision. Invalidate affected checks after edits. Return the DOCX location even for a draft, clearly identifying failed or unassessed mandatory checks; reserve `delivered` for the manifest's verified delivery conditions.
 7. Pass executed observations through `toStrategyDocumentChecks` and the unchanged `reviewEditorial`, supplying independently current `observeDocumentArtifacts()` evidence. Keep editorial judgments and unresolved issues separate. A check-only strategy hash change may use `proposeCheckOnlyRefresh` below; any other change returns to normal support review. Return private section/anchor mappings and the current session baseline for later bounded edits, without claiming an unfinished conversational refinement loop.
+
+## Author with the bundled scripts
+
+This is the default route for creating a new CV or Germany cover letter live, for reading an open or saved document and for targeted edits. It needs Node.js 22 or later (the scripts use only built-in modules) and the official `wordcraft-cli`; it does not need a WordCraft MCP server registered in the host. `<skill>` below is the installed skill folder. Keep the facts file, editorial plan and output folders in explicitly selected private locations. Use a new, empty folder for every run.
+
+1. Complete steps 1 and 2 above. Write the private editorial plan described below from the reviewed, supported wording for one document and one language.
+2. Compose the plan into a fresh private output folder. The composer writes `mcp-plan.json`, `expected-text.json` and `claim-map.json` there. It rejects a plan whose `facts_sha256` does not match the facts file, an unknown or unlisted source ID, a missing binding value, a missing text for the language, en or em dashes, and a letter whose lines are not in the order below.
+3. Make sure WordCraft desktop is running with a control port. If it is not running, start it with `wordcraft --control <port>` using the locally resolved executable and a free loopback port; this shows the window. If it is running but nothing listens on the selected port, ask the user before restarting it, because a restart can lose unsaved work.
+4. Play the plan live in the visible window. Set `WORDCRAFT_CLI` to the resolved `wordcraft-cli` executable when it is not on PATH.
+5. Verify before reporting. Success requires exit code 0 and `"readback":"exact"` in the player's summary line. Then confirm the saved file with `wordcraft-cli text <output>/<cv|letter>-<lang>.docx` (this export prefixes list items with a bullet and a tab), review every rendered `page-<n>.png` as in [document verification](document-verification.md), and run the semantic and editorial review in step 7 above. MCP response counts are never success. If the user's view of the window contradicts this evidence, report the contradiction and treat the user's observation as authoritative.
+
+```powershell
+node <skill>/scripts/compile-composition.cjs <private-facts.json> <private-editorial.json> en <fresh-output>
+$env:WORDCRAFT_CLI = '<resolved wordcraft-cli executable>'
+node <skill>/scripts/wordcraft-mcp.cjs <fresh-output>/mcp-plan.json --connect 127.0.0.1:<port>
+```
+
+The player connects through `wordcraft-cli mcp --connect 127.0.0.1:<port>` without automation roots and checks that the required tools exist. If the open document has unsaved changes and the plan does more than read, it first saves `previous-document-backup.docx` in the plan folder. It refuses save or open paths outside the plan folder, sends one call at a time and stops at the first MCP error without replaying anything. A plan that changes content must carry `expected-text.json` beside it, save, and reopen the saved file. Afterwards the player reads the live text back with `get_text`, compares it exactly with `expected-text.json`, checks every saved file, renders each page and writes `verification.json` (every call and result), `current-text.json` (the read-back, one array entry per paragraph) and `page-<n>.png` beside the plan. A mismatch, missing file, failed check or MCP error exits non-zero. Without `--connect` the player runs a separate headless process; that is regression tooling, not live authoring.
+
+### Editorial plan format
+
+```json
+{
+  "facts_sha256": "<SHA-256 of the exact facts file bytes>",
+  "expected_pages": 1,
+  "blocks": [
+    {"kind": "name", "template": "{{candidate.name}}", "sources": ["candidate"]},
+    {"kind": "heading", "en": "Professional Experience", "de": "Berufserfahrung", "sources": []},
+    {"kind": "role", "en": "{{<record-id>.<field>}}", "sources": ["<record-id>"]},
+    {"kind": "bullet", "en": "<reviewed wording>", "de": "<reviewed wording>", "sources": ["<record-id>"], "pageBreak": true}
+  ]
+}
+```
+
+- `facts_sha256` is the lowercase hexadecimal SHA-256 of the facts file's exact bytes. When the facts change, regenerate and review the plan before composing again.
+- `expected_pages` is the page count you expect. The live player renders the pages actually present instead.
+- `blocks` are paragraphs in reading order. `kind` selects the built-in CV style: `name`, `headline`, `contact`, `summary` (shaded), `heading`, `role` or `bullet`. Any other value, such as `body`, gives a plain paragraph. Styling selects a block by its text and takes the first match, so keep each styled block's text from appearing earlier in the document.
+- The text comes from the selected language key (`en` or `de`), otherwise from `template`.
+- `sources` lists the IDs the text relies on: `candidate` for the facts file's `candidate` object, or the `id` of any record in the facts file. Use an empty list only for fixed labels such as headings. A reference check does not prove the wording is accurate; the host still reviews every claim.
+- `{{<id>.<field>}}` inserts a value from a listed source, with dots for nested fields. A `YYYY-MM` value of a field named `start` or `end` renders as `MM/YYYY`.
+- `pageBreak: true` starts that block on a new page.
+
+### Cover letter plan
+
+Add `"document": "letter"` to the same format to compose a cover letter with the [Germany letter convention](germany-cover-letter.md) (profile `de-letter-b-1`, English or German). The plan saves `letter-<lang>.docx`. Each block is one line or paragraph, in this order: one or more `sender` lines (the first is the name), one `return` line (the one-line return address), one or more `recipient` lines, `date`, `subject`, `salutation`, one or more `body` paragraphs, `closing`, `signer` (the typed name) and `enclosures`. Sender, return and signer lines list `candidate`; body paragraphs list the records they rely on. Recipient, date, subject, salutation, closing and enclosure lines come from the confirmed application settings and use an empty `sources` list; confirm and record them as that convention requires, and keep the letter pending when one is missing.
+
+The composed plan contains a `letter_layout` step. The player resolves it in the window: it formats the typed lines, measures caret positions with the `document.layout` command and sets paragraph spacing so the return address, recipient, date and subject land at the convention's positions. After the reopened file's exact read-back it measures every paragraph without changing the document, writes the sourced checklist rows to `letter-checklist.json` and confirms the saved bytes are unchanged. The `page`, `field`, `zones`, `return`, `spacing` and `placement` rows must pass. A failed measured `typography` row also exits non-zero; otherwise `typography` stays `not_assessed` until you have reviewed every rendered page. Report "passed the sourced project checklist" only after that review.
+
+### Inspect and edit with the bundled scripts
+
+Read a document before every change, then change only exact target text. Each run uses its own new folder.
+
+1. Inspect. Write the plan `[]` to read the document open in the window. To read a saved document, copy it into the folder and use `[{"tool": "open_document", "args": {"path": "<folder>/<name>.docx"}}]`; the original stays untouched. Run the player with that plan as above. A read-only plan saves nothing. The summary line names the document that was open at the start and whether it had unsaved changes. `current-text.json` holds the body text, `verification.json` holds the `ui_inspect`, `get_text` and `inspect_document` results (blocks, runs, sections and pages), and the page images show the layout.
+2. Prepare the edit in a new folder. Copy `current-text.json` from that inspection as `baseline-text.json`. Write `expected-text.json`: the same array with only the intended change. Write the plan. Writing this folder before the run persists the pending intent and its baseline privately.
+
+   ```json
+   [
+     {"tool": "select_text", "args": {"text": "<exact current text>"}},
+     {"tool": "type_text", "args": {"text": "<replacement>"}},
+     {"tool": "save_document", "args": {"path": "<edit-folder>/<name>.docx"}},
+     {"tool": "open_document", "args": {"path": "<edit-folder>/<name>.docx"}}
+   ]
+   ```
+
+   The plan edits the document left open by the inspection. Repeat the `select_text` and `type_text` pair for several changes. A formatting change uses `{"tool": "execute", "args": {"command": "<command id>", "params": {}}}` after its `select_text`.
+3. Run the player and verify as in step 5 above. Before the first change the player reads the live text and refuses when it differs from `baseline-text.json`, for example after a manual edit. Each `select_text` target must occur exactly once in the live body text, counting overlapping matches, and the resulting selection must equal it; otherwise the player stops before selecting. The new version is saved in the edit folder and its reopened read-back must equal `expected-text.json`.
+
+This follows [WordCraft operations](wordcraft-operations.md): fresh inspection, a unique target, targeted replacement instead of regenerating the file, untouched manual work elsewhere in the document and a backup of unsaved work. After any non-zero exit, do not run the same plan again. Inspect into a new folder and decide the next step from what is actually there. When a later target is refused after an earlier change in the same plan, the window holds that earlier change unsaved; the next run saves it as a backup first.
+
+### What the scripts do not cover
+
+The CV layout is the built-in one: single column, blue headings, shaded summary and an automatic `Page X / Y` or `Seite X / Y` footer. Letters use only profile `de-letter-b-1`, without a signature image. Each composition creates one document in one language. Inspection and edits reach the body text only, not headers, footers or other parts. The scripts do not raise or focus the window, write document-session records or manifest entries, decide the content of a change, review meaning or the typography of a letter, or reconcile an interrupted run. The host does those through this reference, [application refinement](application-refinement.md) and [document verification](document-verification.md). A host with its own WordCraft MCP server may run the [document session](document-session.md) instead; it is not required for any of the work above.
 
 ## Compose the selected CV
 

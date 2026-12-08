@@ -499,6 +499,70 @@
       "rights_ref": "skills/targeted-cv/schemas/refinement-session.schema.json"
     },
     {
+      "source": "skills/targeted-cv/scripts/compile-composition.cjs",
+      "destinations": {
+        "portable-zip": [
+          "targeted-cv/scripts/compile-composition.cjs"
+        ],
+        "skill-alias": [
+          "targeted-cv/scripts/compile-composition.cjs"
+        ],
+        "plugin-zip": [
+          "skills/targeted-cv/scripts/compile-composition.cjs"
+        ]
+      },
+      "role": "core",
+      "rights_ref": "skills/targeted-cv/scripts/compile-composition.cjs"
+    },
+    {
+      "source": "skills/targeted-cv/scripts/wordcraft-bridge.cjs",
+      "destinations": {
+        "portable-zip": [
+          "targeted-cv/scripts/wordcraft-bridge.cjs"
+        ],
+        "skill-alias": [
+          "targeted-cv/scripts/wordcraft-bridge.cjs"
+        ],
+        "plugin-zip": [
+          "skills/targeted-cv/scripts/wordcraft-bridge.cjs"
+        ]
+      },
+      "role": "core",
+      "rights_ref": "skills/targeted-cv/scripts/wordcraft-bridge.cjs"
+    },
+    {
+      "source": "skills/targeted-cv/scripts/wordcraft-letter.cjs",
+      "destinations": {
+        "portable-zip": [
+          "targeted-cv/scripts/wordcraft-letter.cjs"
+        ],
+        "skill-alias": [
+          "targeted-cv/scripts/wordcraft-letter.cjs"
+        ],
+        "plugin-zip": [
+          "skills/targeted-cv/scripts/wordcraft-letter.cjs"
+        ]
+      },
+      "role": "core",
+      "rights_ref": "skills/targeted-cv/scripts/wordcraft-letter.cjs"
+    },
+    {
+      "source": "skills/targeted-cv/scripts/wordcraft-mcp.cjs",
+      "destinations": {
+        "portable-zip": [
+          "targeted-cv/scripts/wordcraft-mcp.cjs"
+        ],
+        "skill-alias": [
+          "targeted-cv/scripts/wordcraft-mcp.cjs"
+        ],
+        "plugin-zip": [
+          "skills/targeted-cv/scripts/wordcraft-mcp.cjs"
+        ]
+      },
+      "role": "core",
+      "rights_ref": "skills/targeted-cv/scripts/wordcraft-mcp.cjs"
+    },
+    {
       "source": "skills/targeted-cv/templates/cv-facts.blank.json",
       "destinations": {
         "portable-zip": [
