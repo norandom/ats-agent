@@ -13,7 +13,7 @@
       "source": "skills/targeted-cv/SKILL.md",
       "source_sha256": "2f65124d7c0bdcfd1a050446b95ed199f30a9378073cc3a0b3b62175695b2813",
       "origin": "project-authored",
-      "origin_ref": "git:6df4a367beff85471b3db1ff55b4dcb23f70d207:skills/targeted-cv/SKILL.md",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/SKILL.md",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -28,7 +28,7 @@
       "source": "skills/targeted-cv/references/application-documents.md",
       "source_sha256": "a5b72d854b0262f1de7f494f0107fc6a9734a0341151166d65ee9a19489db8e4",
       "origin": "project-authored",
-      "origin_ref": "git:5f0c550019fe907d6506990d5129f080a4842e72:skills/targeted-cv/references/application-documents.md",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/references/application-documents.md",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -43,7 +43,7 @@
       "source": "skills/targeted-cv/references/application-refinement.md",
       "source_sha256": "60f9fe31077f2fb21db3892e049681ddaa1146c0855231fd6479a68e02427990",
       "origin": "project-authored",
-      "origin_ref": "git:029f0f6eb4e3cc63014f2bbce60b7cc6cd9694fa:skills/targeted-cv/references/application-refinement.md",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/references/application-refinement.md",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -103,7 +103,7 @@
       "source": "skills/targeted-cv/references/document-session.md",
       "source_sha256": "3aed97da9ced86a0ac40d3ceeb7307128af6d3c340bb89c5543f2efb22a3ea41",
       "origin": "project-authored",
-      "origin_ref": "git:2b949551b9327f9d0d85054e0fce10e6f2a51e55:skills/targeted-cv/references/document-session.md",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/references/document-session.md",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -133,7 +133,7 @@
       "source": "skills/targeted-cv/references/germany-cover-letter.md",
       "source_sha256": "e75b995c4592aa97202459be3f7c96d25a079847b42a51c3a80d4ca101b7235d",
       "origin": "project-authored",
-      "origin_ref": "git:1e05c9b0f1246ff88c6b84f02688ca6a7cd8e5e7:skills/targeted-cv/references/germany-cover-letter.md",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/references/germany-cover-letter.md",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -268,7 +268,7 @@
       "source": "skills/targeted-cv/references/wordcraft-capabilities.md",
       "source_sha256": "7fbf2115361c40298acee43b738173835f1739dd7bdf921d4a5d13ee80801556",
       "origin": "project-authored",
-      "origin_ref": "git:e47b4ea4e7a526b6d843dbc4055fce0bd110ac22:skills/targeted-cv/references/wordcraft-capabilities.md",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/references/wordcraft-capabilities.md",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -478,7 +478,7 @@
       "source": "skills/targeted-cv/scripts/compile-composition.cjs",
       "source_sha256": "792b7294341ef3ab323943a678745ac9e0c610313ccc8cf157ef59ec8364e740",
       "origin": "project-authored",
-      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/compile-composition.cjs",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/scripts/compile-composition.cjs",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -493,7 +493,7 @@
       "source": "skills/targeted-cv/scripts/wordcraft-bridge.cjs",
       "source_sha256": "77bbd7093713ba1194b81a457b7e4f8c94b969df8d75f13fd072ab11f0ba4037",
       "origin": "project-authored",
-      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/wordcraft-bridge.cjs",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/scripts/wordcraft-bridge.cjs",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -508,7 +508,7 @@
       "source": "skills/targeted-cv/scripts/wordcraft-letter.cjs",
       "source_sha256": "51b1ddafec95c15d57b95819935f0a9a0b227b639a9befad76300c4525a163ad",
       "origin": "project-authored",
-      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/wordcraft-letter.cjs",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/scripts/wordcraft-letter.cjs",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -523,7 +523,7 @@
       "source": "skills/targeted-cv/scripts/wordcraft-mcp.cjs",
       "source_sha256": "736c537f39e1e7ea19a26a792723b509a3f6fef6b9254eaf97a03e01b2358e2b",
       "origin": "project-authored",
-      "origin_ref": "git:4d05fa6db59640141456a4a4d2e5b0ae79cdad40:skills/targeted-cv/scripts/wordcraft-mcp.cjs",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:skills/targeted-cv/scripts/wordcraft-mcp.cjs",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
@@ -553,7 +553,7 @@
       "source": "release/adopter-guide.md",
       "source_sha256": "357d9ed0af03bb28f07339d07791c826b7f6d2c5a780e3e236a9cef92ff188ab",
       "origin": "project-authored",
-      "origin_ref": "git:0c47900949297229a60c1f3aea852aa97a10e03a:release/adopter-guide.md",
+      "origin_ref": "git:93b9c94f529d0f96b3b4996489b41f9632fc363f:release/adopter-guide.md",
       "license": "MIT",
       "authorization_ref": "owner-selected-MIT-project-content",
       "required_notices": [
